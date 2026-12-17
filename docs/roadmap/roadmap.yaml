@@ -1,0 +1,373 @@
+metadata:
+  artifact: roadmap
+  status: approved
+  version: 2
+  updated_at: '2026-12-16T14:43:49Z'
+  upstream_hashes:
+    project_context: 4a8c4c82d7e206dcff91cecb0edc560a92aadffe7b326fd833a95c008fc02ab3
+    database: 0f90f42765356e5fb6107aa2910e07d2de7d04c208846a784cce57c53d2983d0
+    design: 7ddc483417829cd56a29de0fdb3c028f1059052d5a8cb9e4fecdb41973a0cfe1
+phases:
+- id: PHASE-1
+  title: Core Foundation, Theme System & Layout Shell
+  milestone: Vite + React static scaffold, flash-free Light/Dark theme system, and
+    responsive navigation shell ready
+  status: IMPLEMENTED
+  specs:
+  - id: P1-S1
+    slug: app-scaffold-css-tokens
+    title: Vite + React Scaffold & Design Token Stylesheets
+    objective: Initialize the static React + Vite frontend application and centralize
+      all Light/Dark CSS custom properties and responsive base styles.
+    scope: Project scaffolding, npm scripts, Lucide React dependency, index.html shell,
+      public/favicon.svg, and src/styles/ (variables.css, global.css, responsive.css)
+    deliverables:
+    - Working Vite + React entrypoint (package.json, vite.config.js, index.html, src/main.jsx,
+      src/App.jsx)
+    - Centralized CSS tokens and base/responsive stylesheets matching docs/design/design-system.md
+      and tokens.json
+    - Baseline automated test runner setup (Vitest)
+    requirements:
+    - Project Context Section 5 (Technology Stack & Architectural Constraints)
+    - Project Context Section 6 (Static Website Restrictions)
+    - Design System Sections 3, 4, 5
+    depends_on: []
+    acceptance_criteria:
+    - npm install and Vite dev/build commands run cleanly without backend dependencies
+    - All color, typography, spacing, radius, and shadow tokens in src/styles/variables.css
+      match docs/design/tokens.json for both [data-theme="dark"] and [data-theme="light"]
+    - No Express, Node backend, database, or server-side API dependencies exist in
+      package.json
+    status: IMPLEMENTED
+    started_at: '2026-12-14T10:57:48Z'
+    completed_at: '2026-12-14T11:14:14Z'
+  - id: P1-S2
+    slug: theme-system-fouc-hook
+    title: Flash-Free Light/Dark Theme System & Toggle
+    objective: Implement persistent Light/Dark theme switching with first-visit system
+      preference detection, zero FOUC on initial load, and reduced-motion support.
+    scope: Blocking theme bootstrap script in index.html, src/hooks/useTheme.js, and
+      src/components/ThemeToggle.jsx
+    deliverables:
+    - Flash-free inline head script setting data-theme before first paint
+    - Reusable useTheme hook persisting preference in localStorage and listening to
+      prefers-color-scheme
+    - Accessible ThemeToggle button component with Lucide icons
+    requirements:
+    - Project Context Section 4.1 (Theme System)
+    - Design System Sections 3, 7, 8
+    depends_on:
+    - P1-S1
+    acceptance_criteria:
+    - First visit with no localStorage value applies system prefers-color-scheme before
+      first paint without flashing
+    - Toggling theme updates documentElement.dataset.theme and localStorage immediately
+      without page reload
+    - ThemeToggle exposes accessible aria-label/aria-pressed attributes and meets
+      44x44px touch target sizing
+    - Unit tests verify theme initialization, persistence, and toggle behavior
+    status: IMPLEMENTED
+    started_at: '2026-12-14T11:15:58Z'
+    completed_at: '2026-12-14T11:22:52Z'
+  - id: P1-S3
+    slug: navigation-shell-footer
+    title: Responsive Navbar, Mobile Menu, SectionTitle & Footer
+    objective: Build the single-page anchor navigation shell, mobile drawer, reusable
+      SectionTitle primitive, and semantic Footer.
+    scope: src/components/Navbar.jsx, src/components/Footer.jsx, src/components/SectionTitle.jsx,
+      skip-to-content link, and section anchor landmarks in App.jsx
+    deliverables:
+    - Sticky Navbar with anchor links (#hero,
+    - Reusable SectionTitle component (monospace eyebrow, H2, optional lead copy)
+    - Semantic Footer and skip-to-main-content link
+    requirements:
+    - Project Context Section 4.2 (Website Sections & Navigation)
+    - Project Context Section 7 (Responsiveness & Accessibility)
+    - Design System Sections 6, 7
+    depends_on:
+    - P1-S2
+    acceptance_criteria:
+    - Desktop navigation renders horizontal anchor links and ThemeToggle; mobile (<768px)
+      collapses into a keyboard-accessible menu drawer that closes on Escape or link
+      selection
+    - Skip-to-content link is keyboard-focusable and jumps to <main>
+    - No horizontal overflow occurs across 375px, 768px, and 1280px viewports
+    status: IMPLEMENTED
+    started_at: '2026-12-14T11:25:03Z'
+    completed_at: '2026-12-14T11:38:49Z'
+- id: PHASE-2
+  title: Portfolio Content Sections & Client-Side Data Modules
+  milestone: All six portfolio sections implemented with verified data modules and
+    client-side project filtering
+  status: IMPLEMENTED
+  specs:
+  - id: P2-S1
+    slug: hero-about-sections
+    title: Hero & About Sections + Owner Data Module
+    objective: Implement the Hero introduction and About section backed by owner-verified
+      static data modules with conditional rendering for unverified links.
+    scope: src/data/socialLinks.js, src/data/profile.js (or owner copy module), src/sections/Hero.jsx,
+      and src/sections/About.jsx
+    deliverables:
+    - Hero section featuring Roswell Cruz, Full-Stack Developer title, headline ("Building
+      Modern Digital Experiences from Frontend to Backend."), primary CTAs, featured
+      tech, and conditional social links
+    - About section presenting developer background, education, interests, and current
+      learning objectives
+    - Static data modules omitting unverified personal URLs/emails until supplied
+      by owner
+    requirements:
+    - Project Context Section 4.2 (Home / Hero, About)
+    - Project Context Section 4.3 (Content & Development Rules)
+    - ADR-001
+    depends_on:
+    - P1-S3
+    acceptance_criteria:
+    - Hero renders a single <h1>, suggested headline, primary CTA anchors (#projects,
+    - About section renders structured background and learning objective blocks without
+      fabricated employment history or placeholder personal claims
+    - Both sections render cleanly in Light and Dark themes
+    status: IMPLEMENTED
+    started_at: '2026-12-14T11:40:48Z'
+    completed_at: '2026-12-14T11:54:44Z'
+  - id: P2-S2
+    slug: skills-tech-stack
+    title: Tech Stack (Skills) Section & Data Module
+    objective: Implement the Skills section displaying all six confirmed technology
+      categories in a responsive grid.
+    scope: src/data/skills.js and src/sections/Skills.jsx
+    deliverables:
+    - Static skills data module covering Frontend, Backend, Database, Authentication
+      and Security, Development Tools, and Design
+    - Responsive 1/2/3-column Skills grid with Lucide category icons and accessible
+      skill badges
+    requirements:
+    - Project Context Section 4.2 (Tech Stack)
+    - Design System Sections 5, 6
+    depends_on:
+    - P1-S3
+    acceptance_criteria:
+    - All 6 confirmed categories and their exact approved technologies from project-context.md
+      are rendered
+    - Grid adapts cleanly from 1 column (mobile) to 2 columns (tablet) and 3 columns
+      (laptop/desktop)
+    status: IMPLEMENTED
+    started_at: '2026-12-14T11:57:54Z'
+    completed_at: '2026-12-14T12:12:05Z'
+  - id: P2-S3
+    slug: projects-showcase-filtering
+    title: Projects Showcase, Client-Side Filtering & ProjectCard
+    objective: Implement the Projects section with client-side category filtering
+      and ProjectCard components rendering verified project details and conditional
+      media/links.
+    scope: src/data/projects.js, src/components/ProjectCard.jsx, and src/sections/Projects.jsx
+    deliverables:
+    - Local JavaScript project data module including TodoFlow (Full-Stack) and Kapeniulit
+      (Frontend)
+    - ProjectCard component displaying name, description, category, status, tech stack,
+      key features, technical challenges & solutions, and conditional screenshots/GitHub/Live
+      links
+    - Client-side filter bar (All Projects, Frontend, Full-Stack, Backend) with accessible
+      aria-pressed state and empty-filter fallback
+    requirements:
+    - Project Context Section 4.2 (Projects)
+    - Project Context Section 4.3 (Content & Development Rules)
+    - Design System Section 6
+    depends_on:
+    - P1-S3
+    acceptance_criteria:
+    - Selecting All Projects, Frontend, Full-Stack, or Backend filters displayed cards
+      purely on the client side with zero page reload
+    - Selecting a category with 0 matching projects renders a clear empty-state message
+      instead of broken UI
+    - Optional screenshot (loading="lazy"), GitHub URL, and Live Deployment URL are
+      omitted cleanly when null/empty (never fabricated)
+    - Component tests verify filtering behavior and conditional field rendering
+    status: IMPLEMENTED
+    started_at: '2026-12-14T12:13:39Z'
+    completed_at: '2026-12-14T12:23:37Z'
+  - id: P2-S4
+    slug: journey-and-contact
+    title: Development Journey & Contact Sections
+    objective: Implement the Development Journey timeline and launch Contact section
+      (mailto + verified social links).
+    scope: src/sections/Journey.jsx, src/sections/Contact.jsx, and journey milestone
+      data
+    deliverables:
+    - Hairline vertical Journey timeline for owner-verified milestones, academic background,
+      achievements, and goals
+    - Contact section rendering mailto email link (when verified), GitHub profile,
+      and verified social links without any custom backend or launch form
+    requirements:
+    - Project Context Section 4.2 (Development Journey, Contact)
+    - ADR-001
+    depends_on:
+    - P2-S1
+    acceptance_criteria:
+    - Journey renders verified learning milestones and goals without inventing employment
+      history
+    - Contact renders mailto and social links conditionally from src/data/socialLinks.js
+      with accessible link labels and external rel="noopener noreferrer"
+    - Both sections support Light and Dark themes and responsive mobile-first layouts
+    status: IMPLEMENTED
+    started_at: '2026-12-14T12:24:38Z'
+    completed_at: '2026-12-14T12:33:54Z'
+- id: PHASE-3
+  title: SEO, Accessibility & Static Production Build
+  milestone: Portfolio verified for WCAG AA accessibility, SEO metadata, Core Web
+    Vitals hygiene, and static deployment readiness
+  status: IMPLEMENTED
+  specs:
+  - id: P3-S1
+    slug: seo-a11y-static-build
+    title: SEO Metadata, Accessibility Polish & Static Production Build
+    objective: Finalize HTML metadata, verify semantic landmark/keyboard/contrast
+      accessibility across both themes, and validate the root-relative static production
+      build.
+    scope: index.html SEO/OpenGraph metadata, cross-section accessibility & reduced-motion
+      audit, and Vite production build verification
+    deliverables:
+    - Complete SEO title, meta description, and OpenGraph tags in index.html
+    - Verified keyboard navigation, heading hierarchy (single h1, sequential h2/h3),
+      and Light/Dark contrast compliance
+    - Clean root-relative dist/ static build output verified via npm run build and
+      preview
+    requirements:
+    - Project Context Sections 7, 8
+    - Design System Sections 7, 8, 9
+    depends_on:
+    - P2-S1
+    - P2-S2
+    - P2-S3
+    - P2-S4
+    acceptance_criteria:
+    - Automated test suite and production Vite build (npm run build) pass with zero
+      errors
+    - Single <h1> and sequential heading hierarchy verified across all sections
+    - Production dist/ output contains strictly static assets with root-relative paths
+      suitable for Vercel/Netlify
+    status: IMPLEMENTED
+    started_at: '2026-12-14T12:35:26Z'
+    completed_at: '2026-12-14T12:41:57Z'
+- id: FEATURES
+  title: Post-MVP Features & Enhancements
+  milestone: Incremental context-anchored product features.
+  status: IMPLEMENTED
+  specs:
+  - id: FEAT-001
+    kind: feature
+    slug: web-dev-native-ui-ux-redesign-adr-003
+    title: Web-Dev Native UI/UX Redesign (ADR-003)
+    objective: Upgrade all portfolio sections and design tokens to the approved Linear/Vercel/Raycast
+      web-dev native UI/UX system.
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-14T12:56:58Z'
+    completed_at: '2026-12-14T13:15:54Z'
+  - id: FEAT-002
+    kind: feature
+    slug: black-yellow-diagonal-split-screen-redesign-adr-004
+    title: Black & Yellow Diagonal Split-Screen Redesign (ADR-004)
+    objective: Implement the approved ADR-004 Black (#0A0A0A) & Yellow (#FACC15) design
+      system with diagonal split-screen Hero, RC monogram Navbar, custom SVG logo
+      Tech Stack cards, and Trusted Partners & Collaborations section.
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-14T17:26:59Z'
+    completed_at: '2026-12-14T17:41:23Z'
+  - id: FEAT-003
+    kind: feature
+    slug: editorial-bento-grid-redesign-adr-005
+    title: Editorial Bento-Grid Redesign (ADR-005)
+    objective: Implement ADR-005 editorial bento-grid layout architecture on Black
+      (#0A0A0A) & Yellow (#FACC15) palette with 12-col Hero Bento, 14 authentic SVG
+      tech logos + uniform 48px skill chips, editorial Project cards, and Partners
+      bento.
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-14T17:56:34Z'
+    completed_at: '2026-12-14T18:08:50Z'
+  - id: FEAT-004
+    kind: feature
+    slug: hero-navbar-editorial-redesign-adr-006-adr-007
+    title: Hero & Navbar Editorial Redesign (ADR-006 / ADR-007)
+    objective: Hero & Navbar Editorial Redesign (ADR-006 / ADR-007)
+    depends_on:
+    - FEAT-003
+    status: IMPLEMENTED
+    started_at: '2026-12-15T04:49:17Z'
+    completed_at: '2026-12-15T04:49:21Z'
+  - id: FEAT-005
+    kind: feature
+    slug: working-contact-form-with-supabase-brevo-email-notification
+    title: Working Contact Form with Supabase & Resend Email Notification
+    objective: Persist contact form inquiries in Supabase PostgreSQL and send instant
+      email notifications via a Supabase Edge Function calling the Resend API.
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-16T10:55:30Z'
+    completed_at: '2026-12-16T12:18:03Z'
+- id: FIXES
+  title: Bug Fixes & Maintenance
+  milestone: Verified bug fixes and regression safeguards.
+  status: IN PROGRESS
+  specs:
+  - id: FIX-001
+    kind: fix
+    slug: refactor-development-journey-section-ui-ux
+    title: Refactor Development Journey Section UI/UX
+    objective: Replace generic student vertical timeline with client-focused Interactive
+      Milestone Switcher or 2-column Bento layout reusing existing design tokens
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-15T09:14:58Z'
+    completed_at: '2026-12-15T12:18:00Z'
+  - id: FIX-002
+    kind: fix
+    slug: rebuild-about-section-with-client-focused-terminal-services-pern-process
+    title: Rebuild About Section with Client-Focused Terminal, Services, PERN & Process
+    objective: 'Replace 4-card About Bento grid with client-focused terminal/availability
+      hero row, 3 service cards, 4 PERN tiles, 4-step process timeline, and #contact
+      CTA'
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-16T02:54:48Z'
+    completed_at: '2026-12-16T09:36:54Z'
+  - id: FIX-003
+    kind: fix
+    slug: restructure-project-into-client-and-server-directories
+    title: Restructure project into client and server directories
+    objective: Vague client/server file structure request -> clarify and plan separation
+      of Vite React frontend and Supabase/server backend without breaking build, tests,
+      or CLI tooling
+    depends_on: []
+    status: IN PROGRESS
+    started_at: '2026-12-16T14:40:27Z'
+  - id: FIX-004
+    kind: fix
+    slug: refactor-projects-section-and-card-layout
+    title: Refactor Projects section and card layout
+    objective: Remove category filter bar and unused state, tighten header spacing,
+      and redesign ProjectCard with 16:10 media zoom, compact eyebrow/badges, 2-line
+      description, and bottom-aligned Live Demo / Source Code CTAs.
+    depends_on: []
+    status: IN PROGRESS
+    started_at: '2026-12-16T15:26:54Z'
+  - id: FIX-005
+    kind: fix
+    slug: restore-approved-skills-category-rendering
+    title: Restore approved Skills category rendering
+    objective: Restore all six approved Skills categories, exact headings, semantic
+      lists, and empty-category fallback
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-17T13:20:11Z'
+    completed_at: '2026-12-17T13:29:05Z'
+  - id: FIX-006
+    kind: fix
+    slug: centralize-skills-css-colors
+    title: Centralize Skills CSS colors
+    objective: Remove hardcoded hex and rgb values from global.css and use centralized
+      variables.css design tokens
+    depends_on: []
+    status: PLANNED

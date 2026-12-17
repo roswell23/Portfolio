@@ -1,0 +1,32 @@
+metadata:
+  artifact: roadmap
+  status: draft
+  version: 1
+  updated_at: ""
+  upstream_hashes:
+    project_context: ""
+phases:
+  - id: PHASE-1
+    title: Project Foundation
+    milestone: Core scaffolding and foundational architecture ready
+    status: PLANNED
+    specs:
+      - id: P1-S1
+        slug: initial-foundation
+        title: Initial Project Foundation
+        objective: Establish core runtime setup, configuration, and baseline test harness.
+        scope: Core project layout and baseline verification
+        deliverables:
+          - Working project entrypoint and baseline test suite
+        requirements:
+          - Project Context Section 5
+        depends_on: []
+        # Optional for migrated brownfield baseline capabilities:
+        # origin: baseline   # "sdd" (default) | "baseline"
+        # evidence:
+        #   - src/example/module.py
+        #   - tests/test_example.py
+        acceptance_criteria:
+          - Project installs and runs cleanly in a fresh environment
+          - Baseline automated test suite passes
+        status: PLANNED

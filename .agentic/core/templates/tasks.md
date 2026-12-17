@@ -1,0 +1,6 @@
+# Implementation Tasks: <SPEC-ID> — <Title>
+
+- [ ] Task 1: ...
+- [ ] Task 2: ...
+- [ ] Task 3: Add unit and integration tests covering all acceptance criteria
+- [ ] Task 4: Run configured checks (`atool verify <SPEC-ID>`) and resolve any issues

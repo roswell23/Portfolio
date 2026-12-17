@@ -1,0 +1,32 @@
+# Lessons Learned
+
+> Accumulated gotchas, debugging insights, and workflow notes across sessions.
+> Add entries via `atool memory add lessons-learned --title "..." --body "..."`.
+
+## FIX-001: Interactive Milestone Switcher for Development Journey
+
+- **Date:** 2026-12-15
+- **Tags:** bugfix, ui
+
+Replaced linear vertical timeline with an accessible tablist/tabpanel Interactive Milestone Switcher defaulting to the Present phase, using existing CSS variables only and preserving verified milestone copy.
+
+## FIX-002: Scoped About CSS tokens and single H1 invariant
+
+- **Date:** 2026-12-16
+- **Tags:** FIX-002, css-variables, a11y
+
+Define section-specific warm-amber palette tokens inside src/styles/variables.css for both dark and light themes so global.css and responsive.css remain free of hardcoded hex/rgb values, and render the About heading as h2 to preserve the single H1 per page invariant.
+
+## FIX-004: Keep Projects cards filter-free and compact
+
+- **Date:** 2026-12-17
+- **Tags:** bugfix, projects, ui
+
+Root cause: category filtering and an extra preview frame pushed project CTAs below the fold and added redundant UI for a fixed three-project showcase. Fix pattern: render projects directly, keep a 16:10 object-top media area with a 300ms zoom, compact metadata and tech pills, and bottom-anchored dual CTAs. Prevention: keep showcase filtering only when the data set needs category navigation, and cover direct rendering, media geometry, safe CTA fallbacks, and absence of obsolete filter UI in regression tests.
+
+## FIX-005: Preserve approved Skills category contract
+
+- **Date:** 2026-12-17
+- **Tags:** bugfix, skills, ui
+
+Root cause: Skills.jsx replaced the P2-S2 approved six-category card contract with two marquee rows, causing category headings and named technology lists to disappear. Fix pattern: render SKILL_CATEGORIES into semantic article cards with H3 headings, decorative category icons, named technology lists, and empty-item guards; retain 1/2/3-column responsive CSS using centralized variables. Prevention: keep section implementations tied to the approved data module and P2-S2 contract, and retain focused category/heading/list regression tests.

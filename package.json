@@ -1,0 +1,20 @@
+{
+  "name": "roswell-cruz-portfolio",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "preview": "npm --prefix client run preview",
+    "test": "npm --prefix client test",
+    "server:status": "npm --prefix server run status",
+    "server:db:push": "npm --prefix server run db:push",
+    "server:functions:serve": "npm --prefix server run functions:serve",
+    "server:functions:deploy": "npm --prefix server run functions:deploy"
+  }
+}

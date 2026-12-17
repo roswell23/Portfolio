@@ -1,0 +1,154 @@
+/* Mobile-first responsive layout rules */
+
+/* sm: >= 640px */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+
+  .partner-slot-card {
+    flex-basis: 180px;
+  }
+
+}
+
+/* md: >= 768px (Tablet) */
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+
+  .section {
+    padding-block: 3.5rem;
+    scroll-margin-top: var(--header-height);
+  }
+
+  .section-title {
+    margin-bottom: 2.25rem;
+  }
+
+  .navbar-links {
+    display: flex;
+  }
+
+  .navbar-cv-btn {
+    display: inline-flex;
+  }
+
+  .navbar-menu-btn,
+  .mobile-drawer {
+    display: none;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-section {
+    padding-block: 2.5rem;
+  }
+
+  .about-hero-row {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .about-services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .about-pern-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .about-process-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .about-process-list::before {
+    content: '';
+    position: absolute;
+    top: 29px;
+    left: 24px;
+    right: 24px;
+    height: 1px;
+    background-color: var(--about-border);
+    z-index: 0;
+  }
+
+  .about-process-step {
+    flex-direction: column;
+    z-index: 1;
+    background-color: var(--about-surface);
+  }
+
+  .about-cta-panel {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-6);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .journey-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .about-service-card,
+  .project-card-body,
+  .journey-panel,
+  .contact-card,
+  .contact-quick-card {
+    padding: var(--space-6);
+  }
+
+  .contact-bottom-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+/* lg: >= 1024px (Laptop) */
+@media (min-width: 1024px) {
+  .navbar-links {
+    gap: var(--space-6);
+  }
+
+  .hero-section {
+    padding-block: 2.5rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--space-12);
+  }
+
+  .contact-top-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: var(--space-8);
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* xl: >= 1280px (Desktop) */
+@media (min-width: 1280px) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+}

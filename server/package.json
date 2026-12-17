@@ -1,0 +1,12 @@
+{
+  "name": "@roswell-cruz/portfolio-server",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "status": "supabase --workdir . status",
+    "db:push": "supabase --workdir . db push",
+    "functions:serve": "supabase --workdir . functions serve",
+    "functions:deploy": "supabase --workdir . functions deploy submit-contact"
+  }
+}
