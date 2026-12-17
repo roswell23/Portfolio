@@ -60,7 +60,7 @@ describe('Projects Showcase & ProjectCard', () => {
     const { rerender } = render(<ProjectCard project={PROJECTS[0]} />);
 
     const todoImg = screen.getByRole('img', { name: 'TodoFlow' });
-    expect(todoImg.getAttribute('src')).toBe('./public/TodoFlow.png');
+    expect(todoImg.getAttribute('src')).toBe('/TodoFlow.png');
     expect(screen.getByText('JWT')).toBeTruthy();
 
     const fallbackLive = screen.getByRole('link', { name: 'Live deployment for TodoFlow' });
