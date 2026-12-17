@@ -3,13 +3,13 @@
 # Development Roadmap
 
 - **Roadmap Status:** `approved` (v2)
-- **Progress:** 16/19 specifications implemented (84%)
+- **Progress:** 18/20 specifications implemented (90%)
 
 | Status | Count |
 |---|---:|
-| IMPLEMENTED | 16 |
+| IMPLEMENTED | 18 |
 | IN PROGRESS | 2 |
-| PLANNED | 1 |
+| PLANNED | 0 |
 | BLOCKED | 0 |
 | SUPERSEDED | 0 |
 
@@ -43,7 +43,8 @@ FIXES — Bug Fixes & Maintenance  [STATUS: IN PROGRESS]
     [IN PROGRESS] FIX-003 — Restructure project into client and server directories
     [IN PROGRESS] FIX-004 — Refactor Projects section and card layout
     [IMPLEMENTED] FIX-005 — Restore approved Skills category rendering
-    [PLANNED    ] FIX-006 — Centralize Skills CSS colors
+    [IMPLEMENTED] FIX-006 — Centralize Skills CSS colors
+    [IMPLEMENTED] FIX-007 — Replace Skills static category grid with two-row logo marquees
 
 ```
 
@@ -185,6 +186,12 @@ FIXES — Bug Fixes & Maintenance  [STATUS: IN PROGRESS]
 - **Depends on:** None
 - **Completed at:** `2026-12-17T13:29:05Z`
 
-#### `[PLANNED]` `[FIX]` FIX-006: Centralize Skills CSS colors
+#### `[IMPLEMENTED]` `[FIX]` FIX-006: Centralize Skills CSS colors
 - **Objective:** Remove hardcoded hex and rgb values from global.css and use centralized variables.css design tokens
 - **Depends on:** None
+- **Completed at:** `2026-12-17T14:24:28Z`
+
+#### `[IMPLEMENTED]` `[FIX]` FIX-007: Replace Skills static category grid with two-row logo marquees
+- **Objective:** Replace the static Skills category cards with a seamless two-row left/right logo marquee while preserving all 20 technologies and section copy
+- **Depends on:** None
+- **Completed at:** `2026-12-17T14:07:00Z`

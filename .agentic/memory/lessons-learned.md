@@ -30,3 +30,17 @@ Root cause: category filtering and an extra preview frame pushed project CTAs be
 - **Tags:** bugfix, skills, ui
 
 Root cause: Skills.jsx replaced the P2-S2 approved six-category card contract with two marquee rows, causing category headings and named technology lists to disappear. Fix pattern: render SKILL_CATEGORIES into semantic article cards with H3 headings, decorative category icons, named technology lists, and empty-item guards; retain 1/2/3-column responsive CSS using centralized variables. Prevention: keep section implementations tied to the approved data module and P2-S2 contract, and retain focused category/heading/list regression tests.
+
+## FIX-007: Replace static skill cards by duplicate marquee groups
+
+- **Date:** 2026-12-17
+- **Tags:** bugfix
+
+Root cause: FIX-005's static category contract remained in Skills.jsx and tests even though the requested presentation changed to a two-row marquee. Fix pattern: preserve the underlying SKILL_CATEGORIES inventory, render compact duplicated opposite-direction logo groups, scope CSS animations and reduced-motion fallbacks, and update regression tests for duplicate accessibility and section labels. Prevention: when replacing a UI presentation, update the component, scoped CSS, regression tests, and verification evidence together.
+
+## FIX-006: Prevent stylesheet palette literals
+
+- **Date:** 2026-12-17
+- **Tags:** bugfix, css, tokens, regression
+
+A planned CSS-centralization fix is better protected by a read-only regression test in the owning section suite. Scan global.css and responsive.css for hex and rgb/rgba literals so future maintenance cannot bypass semantic theme tokens; keep literal palette values in variables.css.

@@ -370,4 +370,16 @@ phases:
     objective: Remove hardcoded hex and rgb values from global.css and use centralized
       variables.css design tokens
     depends_on: []
-    status: PLANNED
+    status: IMPLEMENTED
+    started_at: '2026-12-17T14:11:48Z'
+    completed_at: '2026-12-17T14:24:28Z'
+  - id: FIX-007
+    kind: fix
+    slug: replace-skills-static-category-grid-with-two-row-logo-marquees
+    title: Replace Skills static category grid with two-row logo marquees
+    objective: Replace the static Skills category cards with a seamless two-row left/right
+      logo marquee while preserving all 20 technologies and section copy
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-17T13:44:03Z'
+    completed_at: '2026-12-17T14:07:00Z'
