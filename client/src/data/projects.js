@@ -13,8 +13,8 @@ export const PROJECTS = [
     challenges: null,
     image:  "./TodoFlow.png",
     imageAlt: 'TodoFlow preview coming soon',
-    githubUrl: null,
-    liveUrl: null,
+    githubUrl: 'https://github.com/roswell23/TodoFlow',
+    liveUrl: 'https://usetodoflow.netlify.app/',
   },
   {
     id: 'kapeniulit',

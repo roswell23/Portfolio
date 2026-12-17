@@ -3,11 +3,11 @@
 # Development Roadmap
 
 - **Roadmap Status:** `approved` (v2)
-- **Progress:** 18/20 specifications implemented (90%)
+- **Progress:** 19/21 specifications implemented (90%)
 
 | Status | Count |
 |---|---:|
-| IMPLEMENTED | 18 |
+| IMPLEMENTED | 19 |
 | IN PROGRESS | 2 |
 | PLANNED | 0 |
 | BLOCKED | 0 |
@@ -45,6 +45,7 @@ FIXES — Bug Fixes & Maintenance  [STATUS: IN PROGRESS]
     [IMPLEMENTED] FIX-005 — Restore approved Skills category rendering
     [IMPLEMENTED] FIX-006 — Centralize Skills CSS colors
     [IMPLEMENTED] FIX-007 — Replace Skills static category grid with two-row logo marquees
+    [IMPLEMENTED] FIX-008 — Fix skills marquee visual defects
 
 ```
 
@@ -195,3 +196,8 @@ FIXES — Bug Fixes & Maintenance  [STATUS: IN PROGRESS]
 - **Objective:** Replace the static Skills category cards with a seamless two-row left/right logo marquee while preserving all 20 technologies and section copy
 - **Depends on:** None
 - **Completed at:** `2026-12-17T14:07:00Z`
+
+#### `[IMPLEMENTED]` `[FIX]` FIX-008: Fix skills marquee visual defects
+- **Objective:** Remove marquee edge artifacts and ensure theme-aware skill cards and distinct duplicate icons
+- **Depends on:** None
+- **Completed at:** `2026-12-17T15:10:08Z`

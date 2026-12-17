@@ -383,3 +383,13 @@ phases:
     status: IMPLEMENTED
     started_at: '2026-12-17T13:44:03Z'
     completed_at: '2026-12-17T14:07:00Z'
+  - id: FIX-008
+    kind: fix
+    slug: fix-skills-marquee-visual-defects
+    title: Fix skills marquee visual defects
+    objective: Remove marquee edge artifacts and ensure theme-aware skill cards and
+      distinct duplicate icons
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-17T14:53:10Z'
+    completed_at: '2026-12-17T15:10:08Z'

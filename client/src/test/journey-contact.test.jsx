@@ -75,7 +75,7 @@ describe('P2-S4 / FEAT-001 Development Journey & Contact Sections', () => {
     }
   });
 
-  it('renders GitHub, LinkedIn, and Email fallbacks cleanly when socialLinks are null', () => {
+  it('renders Email, Facebook, Instagram, and GitHub fallbacks when profiles are unverified', () => {
     render(<Contact />);
 
     expect(screen.getByRole('heading', { level: 2, name: 'Get in Touch' })).toBeTruthy();
@@ -84,13 +84,11 @@ describe('P2-S4 / FEAT-001 Development Journey & Contact Sections', () => {
     const emailIconLink = screen.getByRole('link', { name: 'Send email' });
     expect(emailIconLink.getAttribute('href')).toBe('#contact-name');
 
-    const githubLink = screen.getByRole('link', { name: 'GitHub' });
-    expect(githubLink.getAttribute('href')).toBe('#');
-    expect(githubLink.getAttribute('aria-disabled')).toBe('true');
-
-    const linkedinLink = screen.getByRole('link', { name: 'LinkedIn' });
-    expect(linkedinLink.getAttribute('href')).toBe('#');
-    expect(linkedinLink.getAttribute('aria-disabled')).toBe('true');
+    for (const label of ['Facebook', 'Instagram', 'GitHub']) {
+      const profileLink = screen.getByRole('link', { name: label });
+      expect(profileLink.getAttribute('href')).toBe('#');
+      expect(profileLink.getAttribute('aria-disabled')).toBe('true');
+    }
   });
 
   it('renders Get in Touch 2-col top + 3-card bottom layout, Copy Email feedback, and form submission', async () => {
@@ -168,7 +166,8 @@ describe('P2-S4 / FEAT-001 Development Journey & Contact Sections', () => {
         email="roswell@example.com"
         socialLinks={[
           { id: 'github', label: 'GitHub', url: 'https://github.com/roswellcruz', iconKey: 'github' },
-          { id: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com/in/roswellcruz', iconKey: 'linkedin' },
+          { id: 'facebook', label: 'Facebook', url: 'https://facebook.com/roswellcruz', iconKey: 'facebook' },
+          { id: 'instagram', label: 'Instagram', url: 'https://instagram.com/roswellcruz', iconKey: 'instagram' },
         ]}
       />
     );
@@ -181,10 +180,15 @@ describe('P2-S4 / FEAT-001 Development Journey & Contact Sections', () => {
     expect(githubLink.getAttribute('target')).toBe('_blank');
     expect(githubLink.getAttribute('rel')).toBe('noopener noreferrer');
 
-    const linkedinLink = screen.getByRole('link', { name: 'LinkedIn' });
-    expect(linkedinLink.getAttribute('href')).toBe('https://linkedin.com/in/roswellcruz');
-    expect(linkedinLink.getAttribute('target')).toBe('_blank');
-    expect(linkedinLink.getAttribute('rel')).toBe('noopener noreferrer');
+    for (const [label, url] of [
+      ['Facebook', 'https://facebook.com/roswellcruz'],
+      ['Instagram', 'https://instagram.com/roswellcruz'],
+    ]) {
+      const profileLink = screen.getByRole('link', { name: label });
+      expect(profileLink.getAttribute('href')).toBe(url);
+      expect(profileLink.getAttribute('target')).toBe('_blank');
+      expect(profileLink.getAttribute('rel')).toBe('noopener noreferrer');
+    }
   });
 
   it('renders all six portfolio sections in App without shell placeholders', () => {

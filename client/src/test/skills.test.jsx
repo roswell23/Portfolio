@@ -91,6 +91,29 @@ describe('P2-S2 Tech Stack (Skills) Section & Data Module', () => {
     }
 
     expect(container.querySelector('.skills-grid')).toBeNull();
+
+    const htmlCard = [...container.querySelectorAll('.skills-logo-card')]
+      .find((card) => card.textContent.includes('HTML5'));
+    const cssCard = [...container.querySelectorAll('.skills-logo-card')]
+      .find((card) => card.textContent.includes('CSS3'));
+    const corsCard = [...container.querySelectorAll('.skills-logo-card')]
+      .find((card) => card.textContent.includes('CORS'));
+    const authCard = [...container.querySelectorAll('.skills-logo-card')]
+      .find((card) => card.textContent.includes('Auth & Authz'));
+
+    expect(htmlCard.querySelector('svg').innerHTML).not.toBe(cssCard.querySelector('svg').innerHTML);
+    expect(corsCard.querySelector('svg').innerHTML).not.toBe(authCard.querySelector('svg').innerHTML);
+  });
+
+  it('keeps the Skills marquee mask and card surfaces theme-aware', () => {
+    const css = readFileSync(resolve(clientDir, 'src/styles', 'global.css'), 'utf8');
+
+    expect(css).toContain('transparent 0%, black 10%, black 90%, transparent 100%');
+    expect(css).toContain('-webkit-mask-image: linear-gradient');
+
+    const skillsCardStyles = css.slice(css.indexOf('.skills-logo-card'), css.indexOf('.skills-logo-card::before'));
+    expect(skillsCardStyles).not.toContain('color-mix(in srgb, var(--bg-elevated) 70%, transparent)');
+    expect(skillsCardStyles).toContain('background-color: var(--bg-elevated)');
   });
 
   it('keeps global and responsive stylesheet colors centralized', () => {

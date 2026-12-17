@@ -5,8 +5,9 @@ import {
   Check,
   Clock,
   Copy,
+  Facebook,
   Github,
-  Linkedin,
+  Instagram,
   Mail,
   MapPin,
   Send,
@@ -42,14 +43,17 @@ function Contact({ email = CONTACT_EMAIL, socialLinks = SOCIAL_LINKS }) {
     (Array.isArray(socialLinks) ? socialLinks : []).map((item) => [item.id, item])
   );
 
-  const githubUrl =
-    typeof linksById.github?.url === 'string' && linksById.github.url.trim().length > 0
-      ? linksById.github.url.trim()
-      : null;
-  const linkedinUrl =
-    typeof linksById.linkedin?.url === 'string' && linksById.linkedin.url.trim().length > 0
-      ? linksById.linkedin.url.trim()
-      : null;
+  const socialProfiles = [
+    { id: 'facebook', label: 'Facebook', Icon: Facebook },
+    { id: 'instagram', label: 'Instagram', Icon: Instagram },
+    { id: 'github', label: 'GitHub', Icon: Github },
+  ].map((profile) => {
+    const url = linksById[profile.id]?.url;
+    return {
+      ...profile,
+      url: typeof url === 'string' && url.trim().length > 0 ? url.trim() : null,
+    };
+  });
 
   useEffect(() => {
     if (!copied) return undefined;
@@ -145,36 +149,27 @@ function Contact({ email = CONTACT_EMAIL, socialLinks = SOCIAL_LINKS }) {
 
             <div className="contact-social-group" aria-label="Social profiles">
               <a
-                href={githubUrl || '#'}
-                target={githubUrl ? '_blank' : undefined}
-                rel={githubUrl ? 'noopener noreferrer' : undefined}
-                aria-disabled={githubUrl ? undefined : 'true'}
-                onClick={githubUrl ? undefined : (event) => event.preventDefault()}
-                className="btn btn-secondary contact-icon-btn"
-                aria-label="GitHub"
-              >
-                <Github size={17} strokeWidth={1.5} aria-hidden="true" />
-              </a>
-
-              <a
-                href={linkedinUrl || '#'}
-                target={linkedinUrl ? '_blank' : undefined}
-                rel={linkedinUrl ? 'noopener noreferrer' : undefined}
-                aria-disabled={linkedinUrl ? undefined : 'true'}
-                onClick={linkedinUrl ? undefined : (event) => event.preventDefault()}
-                className="btn btn-secondary contact-icon-btn"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={17} strokeWidth={1.5} aria-hidden="true" />
-              </a>
-
-              <a
                 href={hasEmail ? `mailto:${emailValue}` : '#contact-name'}
                 className="btn btn-secondary contact-icon-btn"
                 aria-label="Send email"
               >
                 <Mail size={17} strokeWidth={1.5} aria-hidden="true" />
               </a>
+
+              {socialProfiles.map(({ id, label, Icon, url }) => (
+                <a
+                  key={id}
+                  href={url || '#'}
+                  target={url ? '_blank' : undefined}
+                  rel={url ? 'noopener noreferrer' : undefined}
+                  aria-disabled={url ? undefined : 'true'}
+                  onClick={url ? undefined : (event) => event.preventDefault()}
+                  className="btn btn-secondary contact-icon-btn"
+                  aria-label={label}
+                >
+                  <Icon size={17} strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
 

@@ -8,22 +8,22 @@ export const CONTACT_EMAIL = null;
 
 export const SOCIAL_LINKS = [
   {
+    id: 'facebook',
+    label: 'Facebook',
+    url: null,
+    iconKey: 'facebook',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    url: null,
+    iconKey: 'instagram',
+  },
+  {
     id: 'github',
     label: 'GitHub',
     url: null,
     iconKey: 'github',
-  },
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    url: null,
-    iconKey: 'linkedin',
-  },
-  {
-    id: 'website',
-    label: 'Website',
-    url: null,
-    iconKey: 'globe',
   },
 ];
 

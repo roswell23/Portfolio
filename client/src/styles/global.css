@@ -1405,8 +1405,8 @@ section[id] {
 .skills-marquee {
   width: 100%;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
 }
 
 .skills-marquee-track {
@@ -1445,7 +1445,8 @@ section[id] {
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  background-color: color-mix(in srgb, var(--bg-elevated) 70%, transparent);
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
   transition:
     transform 300ms var(--ease-out),
     border-color 300ms var(--ease-out),
@@ -1475,7 +1476,7 @@ section[id] {
   justify-content: center;
   width: 28px;
   height: 28px;
-  color: var(--text-secondary);
+  color: var(--accent-text);
 }
 
 .skills-logo-icon svg {
@@ -1604,7 +1605,7 @@ section[id] {
   align-items: center;
   justify-content: center;
   margin-bottom: var(--space-1);
-  color: var(--accent-primary);
+  color: var(--accent-text);
 }
 
 .partner-slot-logo {
@@ -2067,6 +2068,30 @@ section[id] {
   width: 44px;
   min-width: 44px;
   padding: 0;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.contact-icon-btn:hover,
+.contact-icon-btn:focus-visible {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-contrast);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-icon-btn svg {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.contact-icon-btn:hover svg,
+.contact-icon-btn:focus-visible svg {
+  transform: scale(1.12);
 }
 
 .contact-card {

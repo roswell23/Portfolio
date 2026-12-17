@@ -44,3 +44,10 @@ Root cause: FIX-005's static category contract remained in Skills.jsx and tests 
 - **Tags:** bugfix, css, tokens, regression
 
 A planned CSS-centralization fix is better protected by a read-only regression test in the owning section suite. Scan global.css and responsive.css for hex and rgb/rgba literals so future maintenance cannot bypass semantic theme tokens; keep literal palette values in variables.css.
+
+## FIX-008: Theme-aware marquee surface regression
+
+- **Date:** 2026-12-17
+- **Tags:** bugfix, skills, ui, marquee
+
+Root cause: the Skills marquee used fixed mask stops and indirectly mixed card surfaces, while duplicate icon mappings needed stronger regression coverage. Fix pattern: apply the exact alpha mask directly to the marquee viewport, use centralized bg/border/text tokens for Light/Dark cards, preserve amber accents, and assert distinct SVG markup for paired skills. Prevention: keep UI fixes scoped with CSS source assertions and focused browser/theme checks.

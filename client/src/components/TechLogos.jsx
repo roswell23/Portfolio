@@ -1,5 +1,4 @@
 import {
-  Code2,
   Cpu,
   Globe,
   KeyRound,
@@ -14,7 +13,12 @@ import {
  * Lucide icons for conceptual engineering skills.
  */
 const TECH_SVG_MAP = {
-  HTML5: <Code2 size={18} strokeWidth={1.6} aria-hidden="true" />,
+  HTML5: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5L4 3Z" strokeLinejoin="round" />
+      <path d="M8 8h8l-.3 2.5H8.5l.5 4h5.7l-.4 3-2.3.8-2.3-.8-.2-1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
   CSS3: (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
       <path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5L4 3Z" strokeLinejoin="round" />
