@@ -2256,6 +2256,66 @@ section[id] {
   color: var(--status-success);
 }
 
+/* Initial RC Hexagon Preloader (FEAT-006) */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg-primary);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--duration-card) var(--ease-out),
+    visibility var(--duration-card) var(--ease-out);
+}
+
+.preloader.is-fading {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-mark {
+  width: 72px;
+  height: 72px;
+  overflow: visible;
+}
+
+.preloader-hexagon-bg {
+  fill: var(--accent-muted);
+  stroke: var(--border-subtle);
+  stroke-width: 1.75;
+}
+
+.preloader-hexagon-trace {
+  fill: none;
+  stroke: var(--accent-primary);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: preloader-trace 1s var(--ease-out) forwards;
+}
+
+.preloader-text {
+  fill: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@keyframes preloader-trace {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -2284,5 +2344,10 @@ section[id] {
   .skills-marquee-track {
     animation: none;
     transform: none;
+  }
+
+  .preloader-hexagon-trace {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

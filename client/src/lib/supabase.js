@@ -1,9 +1,27 @@
 import { createClient } from '@supabase/supabase-js';
 
+const PLACEHOLDER_SUPABASE_URL = 'https://your-project-ref.supabase.co';
+const PLACEHOLDER_SUPABASE_ANON_KEY = 'your-supabase-anon-key';
+
+export function isValidSupabaseConfig(url, anonKey) {
+  const trimmedUrl = url?.trim();
+  const trimmedKey = anonKey?.trim();
+  if (!trimmedUrl || !trimmedKey) {
+    return false;
+  }
+  if (
+    trimmedUrl === PLACEHOLDER_SUPABASE_URL ||
+    trimmedKey === PLACEHOLDER_SUPABASE_ANON_KEY
+  ) {
+    return false;
+  }
+  return true;
+}
+
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
 
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+export const isSupabaseConfigured = isValidSupabaseConfig(supabaseUrl, supabaseAnonKey);
 
 export const supabase = isSupabaseConfigured
   ? createClient(supabaseUrl, supabaseAnonKey)
@@ -11,7 +29,7 @@ export const supabase = isSupabaseConfigured
 
 /**
  * Submits a validated contact inquiry to the `submit-contact` Supabase Edge Function,
- * which persists the row in `public.contact_messages` and triggers the Brevo email notification.
+ * which persists the row in `public.contact_messages` and triggers the Resend email notification.
  */
 export async function submitContactMessage({ name, email, message }) {
   if (!supabase) {

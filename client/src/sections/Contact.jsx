@@ -183,6 +183,7 @@ function Contact({ email = CONTACT_EMAIL, socialLinks = SOCIAL_LINKS }) {
                   id="contact-name"
                   name="name"
                   type="text"
+                  autoComplete="name"
                   required
                   placeholder="Your name"
                   value={formData.name}
@@ -199,6 +200,7 @@ function Contact({ email = CONTACT_EMAIL, socialLinks = SOCIAL_LINKS }) {
                   id="contact-email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   required
                   placeholder="you@example.com"
                   value={formData.email}

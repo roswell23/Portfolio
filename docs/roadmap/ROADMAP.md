@@ -3,11 +3,11 @@
 # Development Roadmap
 
 - **Roadmap Status:** `approved` (v2)
-- **Progress:** 19/21 specifications implemented (90%)
+- **Progress:** 21/23 specifications implemented (91%)
 
 | Status | Count |
 |---|---:|
-| IMPLEMENTED | 19 |
+| IMPLEMENTED | 21 |
 | IN PROGRESS | 2 |
 | PLANNED | 0 |
 | BLOCKED | 0 |
@@ -36,6 +36,7 @@ FEATURES — Post-MVP Features & Enhancements  [STATUS: IMPLEMENTED]
     [IMPLEMENTED] FEAT-003 — Editorial Bento-Grid Redesign (ADR-005)
     [IMPLEMENTED] FEAT-004 — Hero & Navbar Editorial Redesign (ADR-006 / ADR-007)
     [IMPLEMENTED] FEAT-005 — Working Contact Form with Supabase & Resend Email Notification
+    [IMPLEMENTED] FEAT-006 — Favicon RC Hexagon Preloader
 
 FIXES — Bug Fixes & Maintenance  [STATUS: IN PROGRESS]
     [IMPLEMENTED] FIX-001 — Refactor Development Journey Section UI/UX
@@ -46,6 +47,7 @@ FIXES — Bug Fixes & Maintenance  [STATUS: IN PROGRESS]
     [IMPLEMENTED] FIX-006 — Centralize Skills CSS colors
     [IMPLEMENTED] FIX-007 — Replace Skills static category grid with two-row logo marquees
     [IMPLEMENTED] FIX-008 — Fix skills marquee visual defects
+    [IMPLEMENTED] FIX-009 — Fix unconfigured Supabase contact service error
 
 ```
 
@@ -161,6 +163,11 @@ FIXES — Bug Fixes & Maintenance  [STATUS: IN PROGRESS]
 - **Depends on:** None
 - **Completed at:** `2026-12-16T12:18:03Z`
 
+#### `[IMPLEMENTED]` `[FEATURE]` FEAT-006: Favicon RC Hexagon Preloader
+- **Objective:** Add a fast, accessible initial page preloader featuring an animated version of the RC hexagon favicon mark.
+- **Depends on:** None
+- **Completed at:** `2026-12-19T11:58:43Z`
+
 ### FIXES — Bug Fixes & Maintenance (`IN PROGRESS`)
 **Milestone:** Verified bug fixes and regression safeguards.
 
@@ -201,3 +208,8 @@ FIXES — Bug Fixes & Maintenance  [STATUS: IN PROGRESS]
 - **Objective:** Remove marquee edge artifacts and ensure theme-aware skill cards and distinct duplicate icons
 - **Depends on:** None
 - **Completed at:** `2026-12-17T15:10:08Z`
+
+#### `[IMPLEMENTED]` `[FIX]` FIX-009: Fix unconfigured Supabase contact service error
+- **Objective:** Contact form shows 'Contact service is not configured yet' -> VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY missing at Vite build/runtime (or left as placeholders in root .env)
+- **Depends on:** None
+- **Completed at:** `2026-12-19T10:50:25Z`

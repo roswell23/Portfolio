@@ -51,3 +51,10 @@ A planned CSS-centralization fix is better protected by a read-only regression t
 - **Tags:** bugfix, skills, ui, marquee
 
 Root cause: the Skills marquee used fixed mask stops and indirectly mixed card surfaces, while duplicate icon mappings needed stronger regression coverage. Fix pattern: apply the exact alpha mask directly to the marquee viewport, use centralized bg/border/text tokens for Light/Dark cards, preserve amber accents, and assert distinct SVG markup for paired skills. Prevention: keep UI fixes scoped with CSS source assertions and focused browser/theme checks.
+
+## FIX-009: Reject placeholder Supabase env vars and configure build-time keys on deploy
+
+- **Date:** 2026-12-19
+- **Tags:** bugfix
+
+Root cause: Deployed site lacked VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY at Vite build time because .env is gitignored, and local .env still held .env.example placeholders while server-side Resend keys were present locally. Fix pattern: Export isValidSupabaseConfig(url, anonKey) in client/src/lib/supabase.js to reject empty, whitespace-only, and .env.example placeholder strings; keep RESEND_API_KEY/RESEND_FROM_EMAIL/CONTACT_NOTIFY_EMAIL exclusively in Supabase Edge Function Secrets (never root .env); update stale Brevo JSDoc to Resend (ADR-010); add unit tests in client/src/test/supabase.test.js. Prevention: Always set VITE_* public keys in the hosting provider build env vars and redeploy, and verify Supabase Edge Function Secrets via Dashboard/CLI.

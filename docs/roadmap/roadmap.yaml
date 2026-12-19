@@ -307,6 +307,16 @@ phases:
     status: IMPLEMENTED
     started_at: '2026-12-16T10:55:30Z'
     completed_at: '2026-12-16T12:18:03Z'
+  - id: FEAT-006
+    kind: feature
+    slug: favicon-rc-hexagon-preloader
+    title: Favicon RC Hexagon Preloader
+    objective: Add a fast, accessible initial page preloader featuring an animated
+      version of the RC hexagon favicon mark.
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-19T11:48:18Z'
+    completed_at: '2026-12-19T11:58:43Z'
 - id: FIXES
   title: Bug Fixes & Maintenance
   milestone: Verified bug fixes and regression safeguards.
@@ -393,3 +403,14 @@ phases:
     status: IMPLEMENTED
     started_at: '2026-12-17T14:53:10Z'
     completed_at: '2026-12-17T15:10:08Z'
+  - id: FIX-009
+    kind: fix
+    slug: fix-unconfigured-supabase-contact-service-error
+    title: Fix unconfigured Supabase contact service error
+    objective: Contact form shows 'Contact service is not configured yet' -> VITE_SUPABASE_URL
+      / VITE_SUPABASE_ANON_KEY missing at Vite build/runtime (or left as placeholders
+      in root .env)
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-19T10:32:17Z'
+    completed_at: '2026-12-19T10:50:25Z'

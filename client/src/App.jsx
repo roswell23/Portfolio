@@ -1,5 +1,6 @@
 import Footer from './components/Footer.jsx';
 import Navbar from './components/Navbar.jsx';
+import Preloader from './components/Preloader.jsx';
 import { useTheme } from './hooks/useTheme.js';
 import About from './sections/About.jsx';
 import Contact from './sections/Contact.jsx';
@@ -14,6 +15,8 @@ function App() {
 
   return (
     <>
+      <Preloader />
+
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
