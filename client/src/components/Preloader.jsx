@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 export const PRELOADER_STORAGE_KEY = 'portfolio_preloader_seen';
-export const PRELOADER_DISPLAY_MS = 1000;
+export const PRELOADER_DISPLAY_MS = 2500;
 export const PRELOADER_FADE_MS = 300;
 
 function prefersReducedMotion() {
@@ -35,8 +35,8 @@ function shouldShowPreloader() {
 
 /**
  * Minimalist initial page preloader featuring the RC hexagon favicon mark.
- * Plays once per browser session for 1s with a 300ms fade-out and skips
- * automatically when prefers-reduced-motion is enabled.
+ * Plays once per browser session for 2.5s with a looping border trace and a 300ms
+ * fade-out, and skips automatically when prefers-reduced-motion is enabled.
  */
 function Preloader({
   displayMs = PRELOADER_DISPLAY_MS,

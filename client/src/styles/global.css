@@ -2297,7 +2297,7 @@ section[id] {
   stroke-linejoin: round;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: preloader-trace 1s var(--ease-out) forwards;
+  animation: preloader-trace 1.25s var(--ease-out) infinite;
 }
 
 .preloader-text {

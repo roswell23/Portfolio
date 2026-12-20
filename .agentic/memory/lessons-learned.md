@@ -58,3 +58,10 @@ Root cause: the Skills marquee used fixed mask stops and indirectly mixed card s
 - **Tags:** bugfix
 
 Root cause: Deployed site lacked VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY at Vite build time because .env is gitignored, and local .env still held .env.example placeholders while server-side Resend keys were present locally. Fix pattern: Export isValidSupabaseConfig(url, anonKey) in client/src/lib/supabase.js to reject empty, whitespace-only, and .env.example placeholder strings; keep RESEND_API_KEY/RESEND_FROM_EMAIL/CONTACT_NOTIFY_EMAIL exclusively in Supabase Edge Function Secrets (never root .env); update stale Brevo JSDoc to Resend (ADR-010); add unit tests in client/src/test/supabase.test.js. Prevention: Always set VITE_* public keys in the hosting provider build env vars and redeploy, and verify Supabase Edge Function Secrets via Dashboard/CLI.
+
+## FIX-010: Keep JS preloader display timer and CSS trace animation in sync
+
+- **Date:** 2026-12-20
+- **Tags:** bugfix
+
+PRELOADER_DISPLAY_MS (client/src/components/Preloader.jsx) and .preloader-hexagon-trace animation duration (client/src/styles/global.css) were both hardcoded to 1s. Updated display duration to 2500ms with a 1.25s infinite trace loop (2 clean loops) while keeping PRELOADER_FADE_MS at 300ms (var(--duration-card)). Always update JS timer, CSS animation, and Preloader.test.jsx assertions together when tuning preloader timing.

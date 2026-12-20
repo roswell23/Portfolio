@@ -47,14 +47,22 @@ describe('Preloader (FEAT-006)', () => {
     expect(status.textContent.trim()).toBe('RC');
   });
 
-  it('fades out after 1000ms and unmounts after the 300ms fade transition', () => {
+  it('fades out after 2500ms and unmounts after the 300ms fade transition', () => {
+    expect(PRELOADER_DISPLAY_MS).toBe(2500);
+    expect(PRELOADER_FADE_MS).toBe(300);
+
     render(<Preloader />);
 
     const status = screen.getByRole('status', { name: 'Loading' });
     expect(status).not.toHaveClass('is-fading');
 
     act(() => {
-      vi.advanceTimersByTime(PRELOADER_DISPLAY_MS);
+      vi.advanceTimersByTime(PRELOADER_DISPLAY_MS - 1);
+    });
+    expect(screen.getByRole('status', { name: 'Loading' })).not.toHaveClass('is-fading');
+
+    act(() => {
+      vi.advanceTimersByTime(1);
     });
     expect(screen.getByRole('status', { name: 'Loading' })).toHaveClass('is-fading');
 

@@ -414,3 +414,13 @@ phases:
     status: IMPLEMENTED
     started_at: '2026-12-19T10:32:17Z'
     completed_at: '2026-12-19T10:50:25Z'
+  - id: FIX-010
+    kind: fix
+    slug: slow-down-rc-hexagon-preloader-duration
+    title: Slow down RC hexagon preloader duration
+    objective: Preloader plays too fast (1000ms display + 1s trace animation) -> adjust
+      PRELOADER_DISPLAY_MS and preloader-trace CSS animation duration
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-20T08:28:02Z'
+    completed_at: '2026-12-20T08:39:56Z'

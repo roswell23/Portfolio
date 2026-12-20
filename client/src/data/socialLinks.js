@@ -10,19 +10,19 @@ export const SOCIAL_LINKS = [
   {
     id: 'facebook',
     label: 'Facebook',
-    url: null,
+    url: 'https://www.facebook.com/roswell.cruz.22439',
     iconKey: 'facebook',
   },
   {
     id: 'instagram',
     label: 'Instagram',
-    url: null,
+    url: 'https://www.instagram.com/sp4rkross/',
     iconKey: 'instagram',
   },
   {
     id: 'github',
     label: 'GitHub',
-    url: null,
+    url: 'https://github.com/roswell23',
     iconKey: 'github',
   },
 ];

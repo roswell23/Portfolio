@@ -3,11 +3,11 @@
 # Development Roadmap
 
 - **Roadmap Status:** `approved` (v2)
-- **Progress:** 21/23 specifications implemented (91%)
+- **Progress:** 22/24 specifications implemented (92%)
 
 | Status | Count |
 |---|---:|
-| IMPLEMENTED | 21 |
+| IMPLEMENTED | 22 |
 | IN PROGRESS | 2 |
 | PLANNED | 0 |
 | BLOCKED | 0 |
@@ -48,6 +48,7 @@ FIXES — Bug Fixes & Maintenance  [STATUS: IN PROGRESS]
     [IMPLEMENTED] FIX-007 — Replace Skills static category grid with two-row logo marquees
     [IMPLEMENTED] FIX-008 — Fix skills marquee visual defects
     [IMPLEMENTED] FIX-009 — Fix unconfigured Supabase contact service error
+    [IMPLEMENTED] FIX-010 — Slow down RC hexagon preloader duration
 
 ```
 
@@ -213,3 +214,8 @@ FIXES — Bug Fixes & Maintenance  [STATUS: IN PROGRESS]
 - **Objective:** Contact form shows 'Contact service is not configured yet' -> VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY missing at Vite build/runtime (or left as placeholders in root .env)
 - **Depends on:** None
 - **Completed at:** `2026-12-19T10:50:25Z`
+
+#### `[IMPLEMENTED]` `[FIX]` FIX-010: Slow down RC hexagon preloader duration
+- **Objective:** Preloader plays too fast (1000ms display + 1s trace animation) -> adjust PRELOADER_DISPLAY_MS and preloader-trace CSS animation duration
+- **Depends on:** None
+- **Completed at:** `2026-12-20T08:39:56Z`
